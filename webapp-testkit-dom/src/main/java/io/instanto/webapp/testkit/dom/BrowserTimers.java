@@ -5,9 +5,12 @@
  */
 package io.instanto.webapp.testkit.dom;
 
+import java.util.ArrayList;
+import java.util.List;
 import org.teavm.jso.JSBody;
 import org.teavm.jso.JSFunctor;
 import org.teavm.jso.JSObject;
+import org.teavm.jso.core.JSArray;
 
 /** Replaces the browser's timer and time functions with ones that call back into {@link Clock}. */
 final class BrowserTimers {
@@ -43,6 +46,7 @@ final class BrowserTimers {
               + "  throw new Error('The test clock is already installed');"
               + "}"
               + "var realDate = g.Date;"
+              + "var timeOrigin = g.performance ? g.performance.now() : 0;"
               + "g.__webappTestkitClock = {"
               + "  setTimeout: g.setTimeout, clearTimeout: g.clearTimeout,"
               + "  setInterval: g.setInterval, clearInterval: g.clearInterval,"
@@ -62,7 +66,7 @@ final class BrowserTimers {
               + "g.clearTimeout = function(handle) { cancel(handle | 0); };"
               + "g.clearInterval = function(handle) { cancel(handle | 0); };"
               + "g.requestAnimationFrame = function(fn) {"
-              + "  return schedule(function() { fn(elapsed()); }, 16, false);"
+              + "  return schedule(function() { fn(timeOrigin + elapsed()); }, 16, false);"
               + "};"
               + "g.cancelAnimationFrame = function(handle) { cancel(handle | 0); };"
               + "function FakeDate() {"
@@ -86,7 +90,9 @@ final class BrowserTimers {
               + "FakeDate.parse = realDate.parse;"
               + "FakeDate.UTC = realDate.UTC;"
               + "g.Date = FakeDate;"
-              + "if (g.performance) { g.performance.now = function() { return elapsed(); }; }")
+              + "if (g.performance) {"
+              + "  g.performance.now = function() { return timeOrigin + elapsed(); };"
+              + "}")
   static native void install(
       JSObject g,
       ScheduleFunction schedule,
@@ -111,6 +117,38 @@ final class BrowserTimers {
               + "}"
               + "delete g.__webappTestkitClock;")
   static native void uninstall(JSObject g);
+
+  /** The window and every same-origin frame inside it, outermost first. */
+  static List<JSObject> framesWithin(JSObject g) {
+    JSArray<JSObject> found = sameOriginFrames(g);
+    List<JSObject> windows = new ArrayList<>(found.getLength());
+    for (int index = 0; index < found.getLength(); index++) {
+      windows.add(found.get(index));
+    }
+    return windows;
+  }
+
+  // A worklist rather than a nested function, for the JSBody minifier note above.
+  @JSBody(
+      params = {"g"},
+      script =
+          "var found = [g], next = 0;"
+              + "while (next < found.length) {"
+              + "  var current = found[next++];"
+              + "  for (var index = 0; index < current.frames.length; index++) {"
+              + "    var child = current.frames[index];"
+              + "    try { void child.document.location; } catch (crossOrigin) { continue; }"
+              + "    found.push(child);"
+              + "  }"
+              + "}"
+              + "return found;")
+  private static native JSArray<JSObject> sameOriginFrames(JSObject g);
+
+  /** The window's real current time, before any clock replaces it. */
+  @JSBody(
+      params = {"g"},
+      script = "return g.Date.now();")
+  static native double realNow(JSObject g);
 
   /** The window the test itself runs in. */
   @JSBody(

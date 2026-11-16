@@ -87,6 +87,9 @@ public final class FramedApplication implements AutoCloseable {
   /**
    * A clock over this application's own window, so its timers can be advanced by hand.
    *
+   * <p>It covers the frames inside the application's window as well, so an application whose code
+   * runs in a frame of its own, as GWT's does, reads the same time everywhere.
+   *
    * <p>The application has already started by the time a test can reach it, so timers it scheduled
    * during startup keep running on the real ones. Work scheduled after {@link Clock#install} waits
    * for {@link Clock#tick}, which is enough to drive polling, animation and delayed rendering.

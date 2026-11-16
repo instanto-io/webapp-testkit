@@ -227,7 +227,10 @@ try {
 ```
 
 `performance.now()` and the timestamp passed to an animation-frame callback
-use elapsed time, starting at zero when the clock is installed. `pending()`
+carry on from the real `performance.now()` at the moment the clock is
+installed, then advance only when you tick. They never run backwards, so an
+application that measures the time between frames sees exactly the time the
+test advanced. `pending()`
 returns the number of callbacks still waiting.
 
 ### Test a retry without waiting

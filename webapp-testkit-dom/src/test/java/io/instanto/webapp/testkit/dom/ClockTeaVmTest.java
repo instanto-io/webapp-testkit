@@ -177,12 +177,26 @@ public class ClockTeaVmTest {
   @Test
   public void animationFramesReceivePerformanceTimeRatherThanEpochTime() {
     clock().install().setTime(5_000_000L);
+    double installed = performanceNow();
     List<Double> timestamps = new ArrayList<>();
 
     requestAnimationFrame(timestamps::add);
     clock().tick(16);
 
-    assertEquals(16D, timestamps.get(0), 0D);
+    assertEquals(installed + 16D, timestamps.get(0), 0D);
+  }
+
+  @Test
+  public void performanceTimeCarriesOnFromTheRealReadingAndNeverRunsBackwards() {
+    double before = performanceNow();
+    clock().install();
+    double installed = performanceNow();
+
+    assertTrue(
+        "installing does not move time back: " + before + " then " + installed,
+        installed >= before);
+    clock().tick(250);
+    assertEquals(installed + 250D, performanceNow(), 0D);
   }
 
   @Test
@@ -297,6 +311,9 @@ public class ClockTeaVmTest {
       params = {"callback"},
       script = "requestAnimationFrame(callback);")
   private static native int requestAnimationFrame(AnimationFrameCallback callback);
+
+  @JSBody(script = "return performance.now();")
+  private static native double performanceNow();
 
   public interface Feed {
     void refresh();
