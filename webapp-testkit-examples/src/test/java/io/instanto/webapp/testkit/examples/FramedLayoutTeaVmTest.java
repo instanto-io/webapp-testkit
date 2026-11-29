@@ -20,7 +20,6 @@ import org.teavm.junit.SkipJVM;
 import org.teavm.junit.TeaVMTestRunner;
 
 /** Style and geometry are evaluated in the element's own window, not the test runner's. */
-@AsyncEnabled
 @RunWith(TeaVMTestRunner.class)
 @AsyncEnabled
 @SkipJVM

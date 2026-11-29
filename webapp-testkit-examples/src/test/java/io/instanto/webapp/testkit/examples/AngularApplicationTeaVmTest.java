@@ -30,7 +30,6 @@ import org.teavm.junit.TeaVMTestRunner;
  * staged prefix. The vendored build was produced with {@code --base-href ./}, the same adjustment
  * any subdirectory deployment needs; {@code ApplicationFiles} then stages it unchanged.
  */
-@AsyncEnabled
 @RunWith(TeaVMTestRunner.class)
 @AsyncEnabled
 @SkipJVM

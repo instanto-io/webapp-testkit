@@ -25,7 +25,6 @@ import org.teavm.junit.SkipJVM;
 import org.teavm.junit.TeaVMTestRunner;
 
 /** The fake clock, which replaces the browser's timer functions while it is installed. */
-@AsyncEnabled
 @RunWith(TeaVMTestRunner.class)
 @AsyncEnabled
 @SkipJVM

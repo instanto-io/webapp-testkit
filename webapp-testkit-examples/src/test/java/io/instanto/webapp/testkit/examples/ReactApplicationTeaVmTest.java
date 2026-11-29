@@ -30,7 +30,6 @@ import org.teavm.junit.TeaVMTestRunner;
  * <p>Nothing here compiles the application. It is checked-in build output from another repository,
  * staged onto the test classpath.
  */
-@AsyncEnabled
 @RunWith(TeaVMTestRunner.class)
 @AsyncEnabled
 @SkipJVM

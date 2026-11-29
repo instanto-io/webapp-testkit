@@ -26,7 +26,6 @@ import org.teavm.junit.TeaVMTestRunner;
  * <p>Each window has its own timers. {@code Dom.clock()} controls the test page; this controls the
  * application running in the frame, which is the one whose animation we want to hold still.
  */
-@AsyncEnabled
 @RunWith(TeaVMTestRunner.class)
 @AsyncEnabled
 @SkipJVM

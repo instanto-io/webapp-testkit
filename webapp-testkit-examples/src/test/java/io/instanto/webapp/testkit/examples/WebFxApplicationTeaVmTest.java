@@ -31,7 +31,6 @@ import org.teavm.junit.TeaVMTestRunner;
  * findByRole} and {@code findByLabelText} have nothing to match. What a graphical application does
  * expose is geometry, which is what these assertions use.
  */
-@AsyncEnabled
 @RunWith(TeaVMTestRunner.class)
 @AsyncEnabled
 @SkipJVM
