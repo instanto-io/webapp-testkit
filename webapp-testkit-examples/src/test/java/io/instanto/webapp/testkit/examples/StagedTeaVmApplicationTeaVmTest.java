@@ -25,6 +25,7 @@ import org.teavm.junit.TeaVMTestRunner;
  * the test classpath and opened through its own entry point, so what it covers is startup, asset
  * paths and the behaviour a user would see. Both are worth having, and they cost the same to write.
  */
+@AsyncEnabled
 @RunWith(TeaVMTestRunner.class)
 @AsyncEnabled
 @SkipJVM

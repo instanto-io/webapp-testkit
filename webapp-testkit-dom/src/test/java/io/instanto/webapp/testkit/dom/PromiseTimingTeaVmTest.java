@@ -17,6 +17,7 @@ import org.teavm.junit.SkipJVM;
 import org.teavm.junit.TeaVMTestRunner;
 
 /** Promise callbacks and TeaVM continuations in a browser test. */
+@AsyncEnabled
 @RunWith(TeaVMTestRunner.class)
 @AsyncEnabled
 @SkipJVM

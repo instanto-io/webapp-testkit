@@ -24,6 +24,7 @@ import org.teavm.junit.TeaVMTestRunner;
  * ApplicationFiles}; the rule serves it and points the queries at it. Nothing below mentions a
  * frame, a document or a window: these are the same {@link Dom} calls a unit test would make.
  */
+@AsyncEnabled
 @RunWith(TeaVMTestRunner.class)
 @AsyncEnabled
 @SkipJVM

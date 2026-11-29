@@ -22,6 +22,7 @@ import org.teavm.junit.TeaVMTestRunner;
  * <p>The relation arithmetic itself is covered on the JVM in {@code webapp-testkit-layout}; what
  * needs a browser is that real layout reaches it intact.
  */
+@AsyncEnabled
 @RunWith(TeaVMTestRunner.class)
 @AsyncEnabled
 @SkipJVM
