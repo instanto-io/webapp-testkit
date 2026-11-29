@@ -13,6 +13,7 @@ import io.instanto.webapp.testkit.dom.Dom;
 import org.junit.Rule;
 import org.junit.Test;
 import org.junit.runner.RunWith;
+import org.teavm.junit.AsyncEnabled;
 import org.teavm.junit.SkipJVM;
 import org.teavm.junit.TeaVMTestRunner;
 
@@ -30,6 +31,7 @@ import org.teavm.junit.TeaVMTestRunner;
  * any subdirectory deployment needs; {@code ApplicationFiles} then stages it unchanged.
  */
 @RunWith(TeaVMTestRunner.class)
+@AsyncEnabled
 @SkipJVM
 public class AngularApplicationTeaVmTest {
 

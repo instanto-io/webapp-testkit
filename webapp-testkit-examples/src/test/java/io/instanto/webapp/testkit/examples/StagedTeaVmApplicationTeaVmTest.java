@@ -13,6 +13,7 @@ import io.instanto.webapp.testkit.dom.Dom;
 import org.junit.Rule;
 import org.junit.Test;
 import org.junit.runner.RunWith;
+import org.teavm.junit.AsyncEnabled;
 import org.teavm.junit.SkipJVM;
 import org.teavm.junit.TeaVMTestRunner;
 
@@ -25,6 +26,7 @@ import org.teavm.junit.TeaVMTestRunner;
  * paths and the behaviour a user would see. Both are worth having, and they cost the same to write.
  */
 @RunWith(TeaVMTestRunner.class)
+@AsyncEnabled
 @SkipJVM
 public class StagedTeaVmApplicationTeaVmTest {
 

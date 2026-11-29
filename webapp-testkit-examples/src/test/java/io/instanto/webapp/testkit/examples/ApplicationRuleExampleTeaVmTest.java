@@ -12,6 +12,7 @@ import io.instanto.webapp.testkit.dom.Dom;
 import org.junit.Rule;
 import org.junit.Test;
 import org.junit.runner.RunWith;
+import org.teavm.junit.AsyncEnabled;
 import org.teavm.junit.SkipJVM;
 import org.teavm.junit.TeaVMTestRunner;
 
@@ -24,6 +25,7 @@ import org.teavm.junit.TeaVMTestRunner;
  * frame, a document or a window: these are the same {@link Dom} calls a unit test would make.
  */
 @RunWith(TeaVMTestRunner.class)
+@AsyncEnabled
 @SkipJVM
 public class ApplicationRuleExampleTeaVmTest {
 

@@ -16,6 +16,7 @@ import org.junit.Rule;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.teavm.jso.dom.html.HTMLElement;
+import org.teavm.junit.AsyncEnabled;
 import org.teavm.junit.SkipJVM;
 import org.teavm.junit.TeaVMTestRunner;
 
@@ -26,6 +27,7 @@ import org.teavm.junit.TeaVMTestRunner;
  * application running in the frame, which is the one whose animation we want to hold still.
  */
 @RunWith(TeaVMTestRunner.class)
+@AsyncEnabled
 @SkipJVM
 public class ApplicationClockTeaVmTest {
 

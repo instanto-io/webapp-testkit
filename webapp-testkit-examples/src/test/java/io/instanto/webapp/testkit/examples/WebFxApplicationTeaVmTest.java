@@ -16,6 +16,7 @@ import org.junit.Rule;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.teavm.jso.dom.html.HTMLElement;
+import org.teavm.junit.AsyncEnabled;
 import org.teavm.junit.SkipJVM;
 import org.teavm.junit.TeaVMTestRunner;
 
@@ -31,6 +32,7 @@ import org.teavm.junit.TeaVMTestRunner;
  * expose is geometry, which is what these assertions use.
  */
 @RunWith(TeaVMTestRunner.class)
+@AsyncEnabled
 @SkipJVM
 public class WebFxApplicationTeaVmTest {
 
