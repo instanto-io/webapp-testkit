@@ -59,8 +59,7 @@ Chrome or Firefox must be installed and available to the build.
 
 JUnit rules under TeaVM need
 [`io.instanto:instanto-teavm-extensions`](https://github.com/instanto-io/instanto-teavm)
-ahead of `teavm-junit` on the test classpath. It includes JUnit 4 and has no Sarto
-runtime dependency.
+ahead of `teavm-junit` on the test classpath. It includes JUnit 4.
 
 TeaVM 0.16.0 has reproducible optimization and minification failures described in
 the [compiler-mode analysis](docs/getting-started.md#compiler-modes-and-current-failures).
@@ -71,15 +70,12 @@ and the fake-clock minifier workaround are covered by regression tests.
 
 [Playwright](https://playwright.dev/java/) has an official Java binding, controls time
 with `clock().install()`, reads geometry with `boundingBox()`, and brings tracing,
-video, codegen and a far larger ecosystem. For an application that is not compiled
-from Java, it is the better choice.
+video, codegen and a far larger ecosystem. It remains the better choice for an
+application that is not compiled from Java.
 
-Two things differ here. Serving the application under test is not carried into
-Playwright's Java binding — `webServer` belongs to its JavaScript test runner — so
-from Java you provide a server, a port, a readiness check and teardown; staging
-replaces that with a classpath URL. And a test compiled into the page can construct a
-Java component and substitute its collaborators, which a browser driven from outside
-cannot do.
+The difference here is that tests compile into the page: a test can construct a
+Java component and substitute its collaborators, and staging replaces Playwright's
+`webServer` setup with a classpath URL.
 
 ## Support the Webapp Testkit and TeaVM
 
