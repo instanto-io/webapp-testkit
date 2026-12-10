@@ -61,8 +61,7 @@ jobs:
           XML
           echo "MAVEN_ARGS=--settings $settings" >> "$GITHUB_ENV"
       - name: Verify JavaScript and Wasm GC in ${{ matrix.browser_name }}
-        # TeaVM 0.16.0 has known FULL optimization regressions in timers,
-        # catch-path initialization and Wasm Promise.await; retain SIMPLE here.
+        # Browser tests run minified at SIMPLE, without FULL optimisation.
         run: >-
           mvn -U -B -ntp clean test
           -Pteavm-browser-tests -Dspotless.skip=true
