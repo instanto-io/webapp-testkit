@@ -13,7 +13,17 @@ import org.teavm.model.emit.ProgramEmitter;
 import org.teavm.vm.spi.TeaVMHost;
 import org.teavm.vm.spi.TeaVMPlugin;
 
-/** Preserves checked JSO casts while accepting DOM nodes from their own window. */
+/**
+ * Lets DOM nodes from another window pass casts to their DOM types.
+ *
+ * <p>TeaVM checks a cast to a JSO type with JavaScript's {@code instanceof} against the constructor
+ * in the current window. Each window has its own DOM constructors, so an element created in a
+ * same-origin iframe would fail a cast to {@code HTMLInputElement}. This plugin replaces TeaVM's
+ * two checks, {@code JS.instanceOf} and {@code JS.instanceOfOrNull}, in JavaScript and Wasm GC.
+ * Each tries the ordinary check first, then accepts a DOM node through the constructor of the same
+ * name in the node's own window. A node of the wrong element type still fails, and other JavaScript
+ * objects keep the ordinary check.
+ */
 public final class DomRealmPlugin implements TeaVMPlugin {
   @Override
   public void install(TeaVMHost host) {
