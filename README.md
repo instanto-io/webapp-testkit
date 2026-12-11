@@ -61,9 +61,6 @@ JUnit rules under TeaVM need
 [`io.instanto:instanto-teavm-extensions`](https://github.com/instanto-io/instanto-teavm)
 ahead of `teavm-junit` on the test classpath. It includes JUnit 4.
 
-TeaVM compiler faults that affect Instanto libraries are listed in
-[instanto-teavm's TeaVM issues](https://github.com/instanto-io/instanto-teavm/tree/main/teavm-issues).
-
 ## Comparison with Playwright
 
 [Playwright](https://playwright.dev/java/) has an official Java binding, controls time

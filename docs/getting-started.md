@@ -74,28 +74,3 @@ empty page.
 
 `Dom.render` is for small fixtures. Real subjects arrive in one of two ways, covered
 next.
-
-## Compiler modes
-
-TeaVM's JUnit runner has two separate switches. `teavm.junit.optimized`
-compiles at `FULL`; `teavm.junit.minified` minifies at `SIMPLE`. Without either,
-tests compile at `SIMPLE`, unminified. This project's CI runs the browser tests
-with minification on and optimisation off, in JavaScript and Wasm GC:
-
-```sh
-mvn -Pteavm-browser-tests -Dinstanto.teavm.threadLocalChecks=true \
-  -Dteavm.junit.optimized=false -Dteavm.junit.minified=true test
-```
-
-TeaVM compiler faults that affect Instanto libraries, with their fixes and state
-upstream, are listed in
-[instanto-teavm's TeaVM issues](https://github.com/instanto-io/instanto-teavm/tree/main/teavm-issues).
-
-## Testing across frames
-
-Each iframe has its own DOM constructors. An input created in a child frame is
-an instance of the child window's `HTMLInputElement`, not the parent's, so
-TeaVM's casts reject it. webapp-testkit-dom's `DomRealmPlugin` makes casts to DOM
-types accept a node through its own window's constructor, in JavaScript and
-Wasm GC. Casts to the wrong element type still fail, and casts of other
-JavaScript objects keep their normal checks. `DomRealmTeaVmTest` covers it.

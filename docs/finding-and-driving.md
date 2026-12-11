@@ -45,7 +45,8 @@ Dom.press(element, Keys.ENTER);   // or "a" for a character
 ```
 
 Events are created in the element's own window, so an application in a frame sees
-events from its own realm rather than the test's.
+events from its own realm rather than the test's. Elements from a same-origin frame
+can be cast to their DOM types, just as elements of the test's own page can.
 
 A key press carries three values a handler may read: `key` (`Enter`), `code`
 (`Enter`, or `KeyA` for `a`) and the legacy `keyCode` (13). Code that reads `keyCode`
